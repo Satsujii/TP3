@@ -6,12 +6,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
+import jakarta.annotation.PostConstruct;
+
 @Component("metier")
 public class MetierImpl implements IMetier {
 
     @Autowired
-    @Qualifier("dao2")  // Spécifie quelle implémentation de IDao utiliser
+    @Qualifier("dao")  // Utilise le bean "dao" (DaoAliasConfig ou PropertyDrivenConfig)
     private IDao dao;
+
+    @PostConstruct
+    private void init() {
+        System.out.println("[TRACE] DAO injecté = " + dao.getClass().getSimpleName());
+    }
 
     @Override
     public double calcul() {
